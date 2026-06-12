@@ -1,0 +1,348 @@
+/* ===========================
+   Activities Section
+   (Academic Interests + Memberships + Extra Co-Curricular)
+   =========================== */
+
+/* Visibility fallback */
+.act-tag,
+.act-heading,
+.act-interest-item,
+.act-member-item,
+.act-card {
+  opacity: 1;
+}
+
+.activities-section {
+  position: relative;
+  width: 100%;
+  background: var(--bg-primary);
+  padding: 100px 48px 80px;
+  overflow: hidden;
+  font-family: var(--sans);
+}
+
+.activities-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 70% 20%, rgba(139, 94, 42, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 15% 75%, rgba(139, 94, 42, 0.04) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+/* ===========================
+   Blocks
+   =========================== */
+
+.act-block {
+  max-width: 960px;
+  margin: 0 auto 56px;
+  position: relative;
+  z-index: 1;
+}
+
+.act-block:last-of-type {
+  margin-bottom: 0;
+}
+
+.act-block-header {
+  margin-bottom: 32px;
+}
+
+.act-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 7px 18px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 30px;
+  margin-bottom: 16px;
+}
+
+.act-heading {
+  font-family: var(--heading);
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: -0.4px;
+  clip-path: inset(0 0 0 0);
+  will-change: clip-path;
+}
+
+.act-heading-accent {
+  color: var(--accent);
+  font-style: italic;
+}
+
+/* ===========================
+   Divider
+   =========================== */
+
+.act-divider {
+  max-width: 960px;
+  margin: 0 auto 56px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--glass-border) 20%,
+    var(--glass-border) 80%,
+    transparent
+  );
+  position: relative;
+  z-index: 1;
+}
+
+/* ===========================
+   Academic Interests
+   =========================== */
+
+.act-interest-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.act-interest-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  padding: 14px 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.act-interest-item:hover {
+  background: var(--glass-hover);
+  border-color: rgba(139, 94, 42, 0.18);
+  color: var(--text-primary);
+  transform: translateX(6px);
+}
+
+.act-interest-dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 8px;
+  opacity: 0.8;
+}
+
+/* ===========================
+   Memberships
+   =========================== */
+
+.act-member-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.act-member-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 22px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.act-member-item:hover {
+  background: var(--glass-hover);
+  border-color: rgba(139, 94, 42, 0.18);
+  transform: translateX(6px);
+}
+
+.act-member-badge {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--accent);
+  background: rgba(139, 94, 42, 0.10);
+  border: 1px solid rgba(139, 94, 42, 0.18);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.act-member-name {
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+/* ===========================
+   Extra Co-Curricular Grid
+   =========================== */
+
+.act-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.act-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 24px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: default;
+}
+
+.act-card:hover {
+  background: var(--glass-hover);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.10);
+  border-color: rgba(139, 94, 42, 0.18);
+}
+
+.act-card-index {
+  flex-shrink: 0;
+  font-family: var(--heading);
+  font-size: 26px;
+  font-weight: 700;
+  color: rgba(139, 94, 42, 0.18);
+  line-height: 1;
+  min-width: 36px;
+  user-select: none;
+}
+
+.act-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.act-card-role {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.act-card-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.65;
+}
+
+/* ===========================
+   Decoration
+   =========================== */
+
+.act-deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.act-deco-ring {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  border: 1px solid rgba(139, 94, 42, 0.05);
+  top: -80px;
+  right: -60px;
+  animation: actFloat 22s ease-in-out infinite;
+}
+
+.act-deco-dots {
+  position: absolute;
+  bottom: 60px;
+  left: 30px;
+  width: 80px;
+  height: 80px;
+  background-image: radial-gradient(circle, rgba(139, 94, 42, 0.10) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+@keyframes actFloat {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-12px, 18px); }
+}
+
+/* ===========================
+   Responsive
+   =========================== */
+
+@media (max-width: 1024px) {
+  .activities-section {
+    padding: 80px 28px 60px;
+  }
+
+  .act-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .activities-section {
+    padding: 60px 20px 48px;
+  }
+
+  .act-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .act-interest-item,
+  .act-member-item {
+    font-size: 14px;
+  }
+
+  .act-block {
+    margin-bottom: 40px;
+  }
+
+  .act-divider {
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .activities-section {
+    padding: 48px 16px 36px;
+  }
+
+  .act-card {
+    padding: 18px;
+  }
+
+  .act-card-icon {
+    font-size: 24px;
+  }
+
+  .act-deco-ring,
+  .act-deco-dots {
+    display: none;
+  }
+}
